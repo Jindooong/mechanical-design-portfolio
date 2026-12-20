@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>机械设计作品集</title>
+    <meta
+      name="description"
+      content="机械设计作品集，收录步兵机器人、工程机器人、大学生方程式赛车和全向移动平衡车的结构特点、实拍照片与演示视频。"
+    />
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/infantry.jpg" as="image" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="main.js" defer></script>
+  </head>
+  <body>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="play" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M5 4.9C5 3 6.95 2 8.5 2.9L21 10.05c1.58.89 1.58 3 0 3.9L8.5 21.1C6.95 22 5 21 5 19.1z"
+        />
+      </symbol>
+      <symbol id="pause" viewBox="0 0 24 24">
+        <g fill="currentColor" stroke="none">
+          <rect x="5" y="3" width="5" height="18" rx="1.5" />
+          <rect x="14" y="3" width="5" height="18" rx="1.5" />
+        </g>
+      </symbol>
+      <symbol id="skip" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M3 5Q3 2 5.5 3.6L17.3 11V4.5a1.75 1.75 0 1 1 3.5 0v15a1.75 1.75 0 1 1-3.5 0V13L5.5 20.4Q3 22 3 19Z"
+        />
+      </symbol>
+      <symbol id="again" viewBox="0 0 24 24"><path d="M3 4v6h6M3.5 9a9 9 0 1 1 1.3 9" /></symbol>
+      <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" /></symbol>
+      <symbol id="expand" viewBox="0 0 24 24">
+        <path
+          d="M3 9V4a1 1 0 0 1 1-1h5m6 0h5a1 1 0 0 1 1 1v5m0 6v5a1 1 0 0 1-1 1h-5m-6 0H4a1 1 0 0 1-1-1v-5"
+        />
+      </symbol>
+      <symbol id="collapse" viewBox="0 0 24 24">
+        <path d="M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3" />
+      </symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5" /></symbol>
+      <symbol id="open" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
+      <symbol id="up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7" /></symbol>
+    </svg>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#works">
+          <img src="mark.svg" alt="" />
+          <strong data-text="brand">机械设计作品集</strong>
+        </a>
+        <nav data-label="nav" aria-label="主导航">
+          <a href="#works" data-text="projects" aria-current="location">作品展示</a>
+          <a href="#about" data-text="about">关于我</a>
+        </nav>
+        <div class="language" role="group" aria-label="语言">
+          <button
+            type="button"
+            lang="zh-CN"
+            data-lang="zh"
+            aria-pressed="true"
+            aria-label="简体中文"
+          >
+            中文
+          </button>
+          <button
+            type="button"
+            lang="en"
+            data-lang="en"
+            aria-pressed="false"
+            aria-label="EN – English"
+          >
+            EN
+          </button>
+        </div>
+        <button type="button" class="fullscreen" title="全屏展示" aria-label="全屏展示" hidden>
+          <svg aria-hidden="true"><use href="#expand" /></svg>
+        </button>
+      </div>
+    </header>
+    <main>
+      <noscript>
+        请启用 JavaScript 查看项目详情和视频。 Enable JavaScript to view project details and videos.
+      </noscript>
+      <section id="works" class="wrap" data-label="projects" aria-label="作品展示">
+        <section class="hero" data-label="featured" aria-label="精选项目">
+          <div class="backdrop" aria-hidden="true">
+            <img src="assets/infantry.jpg" alt="" fetchpriority="high" class="current" />
+          </div>
+          <div class="stage">
+            <div class="copy">
+              <div class="identity" aria-live="polite" aria-atomic="true">
+                <div class="eyebrow">
+                  <span class="stripes" aria-hidden="true"></span>
+                  <p id="category">RoboMaster 机甲大师赛</p>
+                </div>
+                <h1>步兵机器人</h1>
+                <p id="summary">移动灵活，火力输出担当</p>
+              </div>
+              <div class="actions">
+                <button type="button" id="watch" class="pill">
+                  <svg aria-hidden="true"><use href="#play" /></svg>
+                  <span data-text="watch">播放演示</span>
+                </button>
+                <button type="button" id="details">
+                  <span data-text="more">项目详情</span>
+                  <svg aria-hidden="true"><use href="#open" /></svg>
+                </button>
+              </div>
+            </div>
+            <div class="controls">
+              <div class="counter">
+                <span id="count">01</span>
+                <div class="steps"></div>
+                <span id="total"></span>
+              </div>
+              <div class="arrows">
+                <button
+                  type="button"
+                  class="round previous"
+                  data-label="prevProject"
+                  aria-label="上一个项目"
+                >
+                  <svg aria-hidden="true"><use href="#next" /></svg>
+                </button>
+                <button
+                  type="button"
+                  class="round following"
+                  data-label="nextProject"
+                  aria-label="下一个项目"
+                >
+                  <svg aria-hidden="true"><use href="#next" /></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <div class="grid projects" data-label="select" role="group" aria-label="选择项目"></div>
+      </section>
+      <section id="about" class="wrap">
+        <div class="bio">
+          <h2 data-text="about">关于我</h2>
+          <p>
+            <span data-text="bio">
+              本科就读于郑州大学机械工程学院，后在华中科技大学人工智能与自动化学院攻读硕士。大学期间，我负责过
+              RoboMaster
+              战队的机械设计，参与了电动方程式赛车的研发，也主导设计了全向移动平衡车。现在从事人工智能算法研究，对具身智能和
+            </span>
+            <span class="interest" data-text="interest">AI for Engineering 感兴趣。</span>
+          </p>
+        </div>
+        <div class="drawing" aria-hidden="true">
+          <img
+            loading="lazy"
+            decoding="async"
+            src="assets/cam-linkage-sketch.webp"
+            width="1586"
+            height="992"
+            alt=""
+          />
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <span>
+        ©
+        <span data-text="brand">机械设计作品集</span>
+      </span>
+      <a href="#works">
+        <span data-text="top">回到顶部</span>
+        <svg aria-hidden="true"><use href="#up" /></svg>
+      </a>
+    </footer>
+    <template id="card-template">
+      <div class="card">
+        <button type="button" class="project" aria-label="选择项目">
+          <span class="thumb"><img src="assets/infantry.jpg" alt="" /></span>
+          <strong></strong>
+        </button>
+        <button type="button" class="time" aria-label="播放演示">
+          <svg aria-hidden="true"><use href="#play" /></svg>
+        </button>
+        <button type="button" class="quick" aria-label="项目详情">
+          <svg aria-hidden="true"><use href="#open" /></svg>
+        </button>
+      </div>
+    </template>
+    <template id="queue-template">
+      <button type="button" aria-label="播放演示">
+        <span class="preview">
+          <img src="assets/infantry.jpg" alt="" />
+          <span class="levels" aria-hidden="true">
+            <i></i>
+            <i></i>
+            <i></i>
+            <i></i>
+          </span>
+        </span>
+        <span class="queue-copy">
+          <strong></strong>
+          <span></span>
+        </span>
+      </button>
+    </template>
+    <dialog id="info" aria-labelledby="info-title">
+      <button
+        type="button"
+        class="round dismiss"
+        data-label="closeDetails"
+        aria-label="关闭详情"
+        autofocus
+      >
+        <svg aria-hidden="true"><use href="#close" /></svg>
+      </button>
+      <div class="info-inner">
+        <button type="button" aria-label="查看完整照片">
+          <img src="assets/infantry.jpg" alt="" />
+        </button>
+        <div class="writeup">
+          <div class="event"></div>
+          <h2 id="info-title">项目详情</h2>
+          <div class="description"></div>
+          <button type="button" class="pill">
+            <svg aria-hidden="true"><use href="#play" /></svg>
+            <span data-text="watch">播放演示</span>
+          </button>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="viewer" aria-labelledby="viewer-title">
+      <div class="ambient" aria-hidden="true"></div>
+      <div class="viewer-head">
+        <div class="media-title">
+          <div class="eyebrow">
+            <span class="stripes" aria-hidden="true"></span>
+            <span id="movie-category"></span>
+          </div>
+          <span id="viewer-title"></span>
+        </div>
+        <button
+          type="button"
+          class="round dismiss"
+          data-label="closePreview"
+          aria-label="关闭预览"
+          autofocus
+        >
+          <svg aria-hidden="true"><use href="#close" /></svg>
+        </button>
+      </div>
+      <div class="screen">
+        <div class="media"></div>
+        <div class="transport">
+          <div class="seek-row">
+            <span id="elapsed">00:00</span>
+            <input
+              id="seek"
+              aria-label="播放进度"
+              type="range"
+              min="0"
+              max="1"
+              step="0.01"
+              value="0"
+            />
+            <span id="duration">00:00</span>
+          </div>
+          <div class="player-row">
+            <span class="scene"><span id="caption"></span></span>
+            <div class="playback">
+              <button type="button" class="skip back" aria-label="上一个项目">
+                <svg aria-hidden="true"><use href="#skip" /></svg>
+              </button>
+              <button type="button" aria-label="播放" id="toggle">
+                <svg aria-hidden="true"><use href="#play" /></svg>
+              </button>
+              <button type="button" class="skip forward" aria-label="下一个项目">
+                <svg aria-hidden="true"><use href="#skip" /></svg>
+              </button>
+            </div>
+            <div class="options">
+              <label class="rate">
+                <span>1×</span>
+                <select id="speed">
+                  <option value="0.5">0.5×</option>
+                  <option value="0.75">0.75×</option>
+                  <option value="1" selected>1×</option>
+                  <option value="1.25">1.25×</option>
+                  <option value="1.5">1.5×</option>
+                  <option value="2">2×</option>
+                </select>
+              </label>
+              <button type="button" id="theater" aria-label="全屏播放">
+                <svg aria-hidden="true"><use href="#expand" /></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <aside class="queue">
+        <div class="queue-heading">
+          <h3>演示列表</h3>
+          <span></span>
+        </div>
+        <div class="queue-items"></div>
+      </aside>
+      <div class="viewer-controls">
+        <button type="button" class="round previous" data-label="prev" aria-label="上一个">
+          <svg aria-hidden="true"><use href="#next" /></svg>
+        </button>
+        <span></span>
+        <button type="button" class="round following" data-label="next" aria-label="下一个">
+          <svg aria-hidden="true"><use href="#next" /></svg>
+        </button>
+      </div>
+    </dialog>
+  </body>
+</html>

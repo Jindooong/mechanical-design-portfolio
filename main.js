@@ -52,7 +52,7 @@ const projects = [
   },
   {
     id: 'formula',
-    duration: '00:18',
+    duration: '00:37',
     zh: {
       name: '大学生方程式赛车',
       category: 'FSEC 中国大学生电动方程式大赛',
@@ -71,7 +71,10 @@ const projects = [
         'Zhengzhou University’s team built the all-electric No. 26 race car for the 2016 Formula Student Electric China competition. The team earned Third Prize at the national event, held at Shanghai International Circuit.',
       ],
     },
-    scenes: [{ start: 0, zh: '赛车动态展示', en: 'Car in motion' }],
+    scenes: [
+      { start: 0, zh: '发车准备', en: 'Preparing to start' },
+      { start: 13.2, zh: '道路试跑', en: 'Road test' },
+    ],
   },
   {
     id: 'balance',
@@ -113,6 +116,9 @@ const phrases = {
     replay: '重新播放',
     speed: '播放速度',
     seek: '播放进度',
+    volume: '音量',
+    mute: '静音',
+    unmute: '取消静音',
     minimize: '退出全屏播放',
     maximize: '全屏播放',
     failed: '视频加载失败，请重新打开。',
@@ -121,7 +127,6 @@ const phrases = {
     exit: '退出全屏',
     photo: '查看完整照片',
     movie: '演示视频',
-    muted: '无声',
     description: document.querySelector('meta[name="description"]').content,
   },
   en: {
@@ -131,6 +136,9 @@ const phrases = {
     replay: 'Replay',
     speed: 'Playback speed',
     seek: 'Playback position',
+    volume: 'Volume',
+    mute: 'Mute',
+    unmute: 'Unmute',
     minimize: 'Exit full screen',
     maximize: 'Enter full screen',
     failed: 'The video couldn’t load. Close the player and try again.',
@@ -154,7 +162,6 @@ const phrases = {
     exit: 'Exit full screen',
     photo: 'View full-size photo',
     movie: 'Demo video',
-    muted: 'no audio',
     bio: 'I studied mechanical engineering at Zhengzhou University before pursuing a master’s degree in the School of Artificial Intelligence and Automation at Huazhong University of Science and Technology. As an undergraduate, I handled mechanical design for our RoboMaster team and helped develop an electric Formula Student race car. I also led the design of an omnidirectional self-balancing robot. My research now focuses on AI algorithms. I’m especially interested in embodied AI and',
     interest: 'AI for Engineering.',
     description:
@@ -180,7 +187,7 @@ function projectAt(index) {
   return { ...project, ...project[language] };
 }
 
-const asset = (path) => 'assets/' + path;
+const asset = (path) => 'assets/' + path + (path.endsWith('.mp4') ? '?v=2' : '');
 const $ = (selector) => document.querySelector(selector);
 const hero = $('.hero');
 const info = $('#info');
@@ -193,7 +200,6 @@ function setIcon(button, name) {
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let current = 0;
 let previewIndex = 0;
-let previewKind;
 
 // Create the cards and playlist once. Language changes only update their text.
 const queue = $('.queue-items');
@@ -294,6 +300,10 @@ function renderDetails() {
 const screenPanel = $('.screen');
 const seek = $('#seek');
 const speed = $('#speed');
+const volume = $('#volume');
+const mute = $('#mute');
+let lastVolume = volume.valueAsNumber;
+let soundMuted = false;
 let film = null;
 let ownFullscreen = false;
 let hideTimer;
@@ -310,7 +320,8 @@ function updateViewerText() {
     if (media.firstChild) media.firstChild.alt = item.photo;
     return;
   }
-  film.setAttribute('aria-label', item.name + ' · ' + t('movie') + ' (' + t('muted') + ')');
+  film.setAttribute('aria-label', item.name + ' · ' + t('movie'));
+  updateVolume();
   $('.queue-heading h3').textContent = t('queue');
   $('.queue-heading span').textContent = number(previewIndex + 1) + ' / ' + number(projects.length);
   [...queue.children].forEach((btn, i) => {
@@ -323,7 +334,6 @@ function updateViewerText() {
   label(seek, t('seek'));
   updateTheaterButton();
   updateState();
-  updateTime();
 }
 
 function updateTime() {
@@ -363,11 +373,17 @@ function updateState() {
   updateTime();
 }
 
+function playVideo(video) {
+  video.play().catch(() => {
+    if (video === film) updateState();
+  });
+}
+
 function togglePlayback() {
   if (!film) return;
   if (film.paused || film.ended) {
     if (film.ended) film.currentTime = 0;
-    film.play().catch(updateState);
+    playVideo(film);
   } else film.pause();
 }
 
@@ -377,15 +393,40 @@ function updateTheaterButton() {
   label($('#theater'), t(large ? 'minimize' : 'maximize'));
 }
 
+// Keep the last audible level when muting or switching projects.
+function updateVolume() {
+  if (!film) return;
+  const level = soundMuted ? 0 : lastVolume;
+  film.volume = level / 100;
+  film.muted = soundMuted;
+  volume.valueAsNumber = level;
+  volume.style.setProperty('--percent', level + '%');
+  volume.setAttribute('aria-valuetext', level + '%');
+  label(volume, t('volume'));
+  label(mute, t(soundMuted ? 'unmute' : 'mute'));
+  setIcon(mute, soundMuted ? 'sound-off' : 'sound-on');
+  wakeControls();
+}
+
+volume.oninput = () => {
+  soundMuted = volume.valueAsNumber === 0;
+  if (!soundMuted) lastVolume = volume.valueAsNumber;
+  updateVolume();
+};
+mute.onclick = () => {
+  soundMuted = !soundMuted;
+  updateVolume();
+};
+
 function wakeControls() {
   clearTimeout(hideTimer);
-  viewer.classList.remove('idle');
   viewer.classList.remove('idle');
   if (viewer.classList.contains('theater') && film && !film.paused) {
     hideTimer = setTimeout(() => {
       if (
         !(matchMedia('(hover:hover)').matches && screenPanel.querySelector('.transport:hover')) &&
-        !speed.matches(':focus')
+        !speed.matches(':focus') &&
+        !volume.matches(':active, :focus-visible')
       )
         viewer.classList.add('idle');
     }, 2200);
@@ -427,7 +468,7 @@ viewer.addEventListener('pointermove', (e) => {
   if (e.pointerType === 'mouse') wakeControls();
 });
 media.addEventListener('click', (event) => {
-  if (event.target === media && previewKind === 'video') {
+  if (event.target === media && viewer.dataset.kind === 'video') {
     event.stopImmediatePropagation();
     wakeControls();
   }
@@ -464,7 +505,6 @@ function clearMedia() {
 
 function showPreview(kind, index) {
   previewIndex = (index + projects.length) % projects.length;
-  previewKind = kind;
   const item = projects[previewIndex];
   clearMedia();
   viewer.dataset.kind = kind;
@@ -478,7 +518,6 @@ function showPreview(kind, index) {
     const video = document.createElement('video');
     film = video;
     video.playsInline = true;
-    video.muted = true;
     video.defaultPlaybackRate = video.playbackRate = Number(speed.value);
     video.src = asset(item.id + '.mp4');
     frame.append(video);
@@ -497,9 +536,6 @@ function showPreview(kind, index) {
     };
     video.ondblclick = toggleTheater;
     video.addEventListener('contextmenu', wakeControls);
-    video.play().catch(() => {
-      if (video === film) updateState();
-    });
   } else {
     const img = new Image();
     img.src = asset(item.id + '.jpg');
@@ -507,6 +543,7 @@ function showPreview(kind, index) {
   }
   updateViewerText();
   if (!viewer.open) viewer.showModal();
+  if (film) playVideo(film);
 }
 viewer.addEventListener('close', () => {
   if (viewer.open) return;
@@ -514,8 +551,8 @@ viewer.addEventListener('close', () => {
   exitTheater();
   viewer.style.removeProperty('--cover');
 });
-$('#viewer .previous').onclick = () => showPreview(previewKind, previewIndex - 1);
-$('#viewer .following').onclick = () => showPreview(previewKind, previewIndex + 1);
+$('#viewer .previous').onclick = () => showPreview(viewer.dataset.kind, previewIndex - 1);
+$('#viewer .following').onclick = () => showPreview(viewer.dataset.kind, previewIndex + 1);
 
 for (const dialog of [info, viewer]) {
   dialog.querySelector('.dismiss').onclick = () => dialog.close();
@@ -526,7 +563,7 @@ for (const dialog of [info, viewer]) {
 document.addEventListener('keydown', (e) => {
   if (e.altKey || e.metaKey || e.ctrlKey || e.target.tagName === 'VIDEO') return;
   if (e.code === 'Space' && e.target.closest('button')) return;
-  if (viewer.open && previewKind === 'video') {
+  if (viewer.open && viewer.dataset.kind === 'video') {
     if (e.target.matches('input, select')) return;
     if (e.code === 'Space' || e.key.toLowerCase() === 'k') {
       e.preventDefault();
@@ -537,7 +574,7 @@ document.addEventListener('keydown', (e) => {
   }
   const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
   if (!step) return;
-  if (viewer.open) showPreview(previewKind, previewIndex + step);
+  if (viewer.open) showPreview(viewer.dataset.kind, previewIndex + step);
   else if (!info.open && hero.getBoundingClientRect().bottom > 160) selectProject(current + step);
 });
 // Keyboard and touch navigation share the same project order.
@@ -563,7 +600,7 @@ function swipe(element, move) {
   );
 }
 swipe(hero, (step) => selectProject(current + step));
-swipe(media, (step) => showPreview(previewKind, previewIndex + step));
+swipe(media, (step) => showPreview(viewer.dataset.kind, previewIndex + step));
 
 // Page navigation, full screen and language preferences
 const full = $('.fullscreen');

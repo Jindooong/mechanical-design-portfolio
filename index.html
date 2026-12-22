@@ -11,11 +11,19 @@
     />
     <link rel="icon" href="mark.svg" type="image/svg+xml" />
     <link rel="preload" href="assets/infantry.jpg" as="image" />
-    <link rel="stylesheet" href="style.css" />
-    <script src="main.js" defer></script>
+    <link rel="stylesheet" href="style.css?v=2" />
+    <script src="main.js?v=2" defer></script>
   </head>
   <body>
     <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="sound-on" viewBox="0 0 24 24">
+        <path d="M3 9h4l5-4v14l-5-4H3Z" fill="currentColor" />
+        <path d="M16 9a4.5 4.5 0 0 1 0 6m3-9a8.5 8.5 0 0 1 0 12" />
+      </symbol>
+      <symbol id="sound-off" viewBox="0 0 24 24">
+        <path d="M3 9h4l5-4v14l-5-4H3Z" fill="currentColor" />
+        <path d="m16 10 5 5m0-5-5 5" />
+      </symbol>
       <symbol id="play" viewBox="0 0 24 24">
         <path
           fill="currentColor"
@@ -142,7 +150,7 @@
             </div>
           </div>
         </section>
-        <div class="grid projects" data-label="select" role="group" aria-label="选择项目"></div>
+        <div class="projects" data-label="select" role="group" aria-label="选择项目"></div>
       </section>
       <section id="about" class="wrap">
         <div class="bio">
@@ -269,6 +277,12 @@
               value="0"
             />
             <span id="duration">00:00</span>
+            <div class="volume-controls">
+              <button type="button" id="mute" aria-label="静音">
+                <svg aria-hidden="true"><use href="#sound-on" /></svg>
+              </button>
+              <input id="volume" type="range" aria-label="音量" min="0" max="100" value="70" />
+            </div>
           </div>
           <div class="player-row">
             <span class="scene"><span id="caption"></span></span>

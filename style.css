@@ -1520,7 +1520,7 @@ html:lang(en) .writeup p {
   touch-action: pan-y pinch-zoom;
 }
 
-/* The deployed clips already contain just the demonstration area. */
+/* Keep the portrait infantry footage framed around the robot. */
 .footage {
   --aspect: calc(1240 / 698);
 
@@ -1533,6 +1533,11 @@ html:lang(en) .writeup p {
   box-shadow: 0 4px 35px #0002;
 }
 
+#viewer[data-project='engineer'] .footage,
+#viewer[data-project='formula'] .footage {
+  --aspect: calc(16 / 9);
+}
+
 #viewer[data-project='infantry'] .footage {
   --aspect: calc(804 / 914);
 
@@ -1543,6 +1548,11 @@ html:lang(en) .writeup p {
   width: 100%;
   height: 100%;
   cursor: pointer;
+}
+
+#viewer[data-project='infantry'] .footage video {
+  object-fit: cover;
+  object-position: 50% 54.5%;
 }
 
 /* Video controls */
@@ -1573,7 +1583,7 @@ html:lang(en) .writeup p {
   font-weight: 500;
 }
 
-#seek {
+:is(#seek, #volume) {
   appearance: none;
   -webkit-appearance: none;
   margin: 0;
@@ -1586,19 +1596,19 @@ html:lang(en) .writeup p {
   background: transparent;
 }
 
-#seek::-webkit-slider-runnable-track {
+:is(#seek, #volume)::-webkit-slider-runnable-track {
   height: 4px;
   background: linear-gradient(to right, white var(--percent), #ffffff42 var(--percent));
   border-radius: 8px;
 }
 
-#seek::-moz-range-track {
+:is(#seek, #volume)::-moz-range-track {
   height: 4px;
   background: linear-gradient(to right, white var(--percent), #ffffff42 var(--percent));
   border-radius: 8px;
 }
 
-#seek::-webkit-slider-thumb {
+:is(#seek, #volume)::-webkit-slider-thumb {
   -webkit-appearance: none;
   width: 12px;
   height: 12px;
@@ -1609,7 +1619,7 @@ html:lang(en) .writeup p {
   transition: scale 0.18s;
 }
 
-#seek::-moz-range-thumb {
+:is(#seek, #volume)::-moz-range-thumb {
   width: 12px;
   height: 12px;
   border: 0;
@@ -1617,8 +1627,33 @@ html:lang(en) .writeup p {
   border-radius: 50%;
 }
 
-#seek:hover::-webkit-slider-thumb {
+:is(#seek, #volume):hover::-webkit-slider-thumb {
   scale: 1.25;
+}
+
+.volume-controls {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: clamp(94px, 12vw, 144px);
+}
+
+#mute {
+  width: 30px;
+  height: 30px;
+  flex: none;
+}
+
+#mute svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (max-width: 480px) {
+  .volume-controls {
+    width: 25vw;
+    gap: 2px;
+  }
 }
 
 .player-row {

@@ -1520,38 +1520,31 @@ html:lang(en) .writeup p {
   touch-action: pan-y pinch-zoom;
 }
 
-/* Keep the portrait infantry footage framed around the robot. */
 .footage {
-  --aspect: calc(1240 / 698);
+  --aspect: calc(16 / 9);
 
   aspect-ratio: var(--aspect);
   width: min(100cqw, 100cqh * var(--aspect));
   position: relative;
   overflow: hidden;
-  border-radius: 4.2% / 7.5%;
+  border-radius: inherit;
   background: #090b12;
   box-shadow: 0 4px 35px #0002;
 }
 
-#viewer[data-project='engineer'] .footage,
-#viewer[data-project='formula'] .footage {
-  --aspect: calc(16 / 9);
-}
-
+/* Keep the portrait infantry footage framed around the robot. */
 #viewer[data-project='infantry'] .footage {
   --aspect: calc(804 / 914);
-
-  border-radius: 6.2% / 5.5%;
 }
 
 .footage video {
   width: 100%;
   height: 100%;
+  object-fit: cover;
   cursor: pointer;
 }
 
 #viewer[data-project='infantry'] .footage video {
-  object-fit: cover;
   object-position: 50% 54.5%;
 }
 
@@ -2399,10 +2392,6 @@ html:lang(en) .writeup p {
   #viewer[data-kind='video']:not(.theater) .media {
     background: transparent;
     box-shadow: none;
-  }
-
-  #viewer[data-kind='video']:not(.theater) .screen .media .footage {
-    border-radius: 16px;
   }
 
   #viewer[data-kind='video']:not(.theater) .queue-heading {
